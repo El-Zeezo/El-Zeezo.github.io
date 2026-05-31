@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQA Accounting — Complete Revision Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #18181f;
+  --surface3: #1e1e28;
+  --border: #2a2a38;
+  --border2: #353545;
+  --accent: #c8a96e;
+  --accent2: #e8c98e;
+  --text: #e8e8f0;
+  --text2: #9898b0;
+  --text3: #6868808;
+  --red: #ff6b6b;
+  --green: #6bffb8;
+  --blue: #6bb8ff;
+  --yellow: #ffd96b;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'DM Serif Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,15,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 2rem;
+  height: 56px;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.logo span { color: var(--text2); font-size: 0.75rem; font-family: var(--mono); margin-left: 8px; vertical-align: middle; }
+nav {
+  display: flex; gap: 2px; overflow-x: auto; flex: 1;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  background: none; border: none; color: var(--text2);
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  padding: 6px 12px; border-radius: 4px; cursor: pointer;
+  white-space: nowrap; transition: all 0.15s;
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+nav button:hover { color: var(--text); background: var(--surface2); }
+nav button.active { color: var(--accent); background: rgba(200,169,110,0.1); }
+.paper-badge {
+  font-family: var(--mono); font-size: 10px; padding: 2px 8px;
+  border-radius: 3px; margin-left: 6px; vertical-align: middle;
+}
+.p1 { background: rgba(107,184,255,0.15); color: var(--blue); border: 1px solid rgba(107,184,255,0.3); }
+.p2 { background: rgba(107,255,184,0.15); color: var(--green); border: 1px solid rgba(107,255,184,0.3); }
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 1100px; margin: 0 auto;
+  padding: 3rem 2rem;
+}
+.panel { display: none; animation: fadeIn 0.2s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── PAGE TITLES ── */
+.page-header { margin-bottom: 2.5rem; }
+.page-header h1 {
+  font-family: var(--serif);
+  font-size: 2.4rem; font-weight: 400;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.page-header h1 em { color: var(--accent); font-style: italic; }
+.page-header p { color: var(--text2); font-size: 13px; max-width: 540px; }
+
+/* ── SUB TABS ── */
+.sub-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.sub-tab {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text2); font-family: var(--mono); font-size: 11px;
+  padding: 6px 14px; border-radius: 4px; cursor: pointer;
+  transition: all 0.15s; font-weight: 500; letter-spacing: 0.02em;
+}
+.sub-tab:hover { border-color: var(--border2); color: var(--text); }
+.sub-tab.active { background: rgba(200,169,110,0.12); border-color: var(--accent); color: var(--accent); }
+.sub-panel { display: none; }
+.sub-panel.active { display: block; animation: fadeIn 0.15s ease; }
+
+/* ── SECTION HEADERS ── */
+.sec { margin-top: 2rem; margin-bottom: 0.6rem; }
+.sec h2 {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.sec h3 {
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  color: var(--text2); padding: 8px 0 2px 10px; letter-spacing: 0.02em;
+}
+
+/* ── ACCOUNTING TABLE ── */
+.at { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+.at th {
+  font-size: 10.5px; font-weight: 500; color: var(--text2);
+  text-align: right; padding: 3px 10px;
+  border-bottom: 1px solid var(--border2);
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.at th.lh { text-align: left; }
+.at td { padding: 2px 10px; text-align: right; color: var(--text); border: none; }
+.at td.lh { text-align: left; }
+.at td.i1 { padding-left: 24px; text-align: left; }
+.at td.i2 { padding-left: 38px; text-align: left; }
+.at td.neg { color: var(--red); }
+.at td.pos { color: var(--green); }
+.at td.mut { color: var(--text2); font-style: italic; }
+.at tr.sub td { border-top: 1px solid var(--border); }
+.at tr.tot td { border-top: 2px solid var(--border2); font-weight: 600; }
+.at tr.hl td { background: var(--surface2); font-weight: 600; }
+.at tr.hl td:first-child { border-radius: 4px 0 0 4px; }
+.at tr.hl td:last-child { border-radius: 0 4px 4px 0; }
+.at tr.sp td { height: 6px; }
+.at tr.section-label td { padding-top: 10px; font-weight: 600; color: var(--text); font-size: 12px; }
+
+/* ── FORMULA BOX ── */
+.formula {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 14px; margin: 8px 0;
+  font-family: var(--mono); font-size: 12px; color: var(--accent2);
+}
+
+/* ── NOTES ── */
+.notes { margin-top: 12px; }
+.notes p {
+  font-size: 11.5px; color: var(--text2); font-style: italic;
+  padding: 1px 0 1px 16px;
+  position: relative;
+}
+.notes p::before { content: '›'; position: absolute; left: 4px; color: var(--accent); font-style: normal; }
+
+/* ── EXAMINER BOX ── */
+.examiner-box {
+  background: rgba(255,107,107,0.06); border: 1px solid rgba(255,107,107,0.25);
+  border-radius: 6px; padding: 14px 18px; margin-top: 1.5rem;
+}
+.examiner-box h4 {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  color: var(--red); text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.examiner-box p {
+  font-size: 12.5px; color: var(--text2); line-height: 1.7;
+  margin-bottom: 4px;
+}
+.examiner-box p strong { color: var(--text); font-weight: 500; }
+
+/* ── CHAIN / FLOW ── */
+.chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.chain-box {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 14px;
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text); line-height: 1.4;
+}
+.chain-box span { display: block; font-size: 10px; color: var(--text2); }
+.chain-arr { color: var(--accent); font-size: 16px; }
+
+/* ── HIGHLIGHT ROW STANDALONE ── */
+.hl-row {
+  display: grid; background: var(--surface2); border-radius: 6px;
+  padding: 6px 10px; margin: 6px 0;
+  font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+}
+
+/* ── GRID LAYOUT FOR SIDE-BY-SIDE ── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* ── HOME PANEL ── */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem; margin-top: 1.5rem;
+}
+.home-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.2rem 1.4rem;
+  cursor: pointer; transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.home-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent); opacity: 0;
+  transition: opacity 0.2s;
+}
+.home-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.home-card:hover::before { opacity: 1; }
+.home-card h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--text); margin-bottom: 4px; }
+.home-card p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.home-card .tag { font-family: var(--mono); font-size: 10px; margin-bottom: 8px; }
+
+/* VARIANCE TABLE SPECIAL */
+.var-block { background: var(--surface2); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+.var-block h4 { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.var-formula { font-family: var(--mono); font-size: 12px; color: var(--text); line-height: 1.8; }
+.var-formula .v { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AQA Accounting <span>Revision</span></div>
+  <nav id="main-nav">
+    <button class="active" onclick="showPanel('home')">Home</button>
+    <button onclick="showPanel('sofp')">SoFP <span class="paper-badge p1">P1</span></button>
+    <button onclick="showPanel('is')">Income Statement <span class="paper-badge p1">P1</span></button>
+    <button onclick="showPanel('soce')">Changes in Equity <span class="paper-badge p1">P1</span></button>
+    <button onclick="showPanel('partnership')">Partnerships <span class="paper-badge p1">P1</span></button>
+    <button onclick="showPanel('cashflow')">Cash Flows <span class="paper-badge p2">P2</span></button>
+    <button onclick="showPanel('budgets')">Budgets <span class="paper-badge p2">P2</span></button>
+    <button onclick="showPanel('costing')">Costing <span class="paper-badge p2">P2</span></button>
+    <button onclick="showPanel('variances')">Variances <span class="paper-badge p2">P2</span></button>
+    <button onclick="showPanel('investment')">Investment Appraisal <span class="paper-badge p2">P2</span></button>
+  </nav>
+</header>
+
+<main>
+
+<div class="panel active" id="panel-home">
+  <div class="page-header">
+    <h1>AQA Accounting<br><em>Complete Revision Guide</em></h1>
+    <p>Every format, every entry, every examiner trap — for both Paper 1 (Financial Accounting) and Paper 2 (Management Accounting).</p>
+  </div>
+  <div class="home-grid">
+    <div class="home-card" onclick="showPanel('sofp')">
+      <div class="tag"><span class="paper-badge p1">Paper 1</span></div>
+      <h3>Statement of Financial Position</h3>
+      <p>Sole trader and limited company. Every asset, liability and equity entry including goodwill, revaluation reserve and authorised share capital.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('is')">
+      <div class="tag"><span class="paper-badge p1">Paper 1</span></div>
+      <h3>Income Statement</h3>
+      <p>Both entity types. Trading section, other income, expenses, finance costs, tax, and the three-subtotal structure for limited companies.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('soce')">
+      <div class="tag"><span class="paper-badge p1">Paper 1</span></div>
+      <h3>Statement of Changes in Equity</h3>
+      <p>All five columns. Share issues, revaluations, profit, interim and final dividends — and what never appears here.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('partnership')">
+      <div class="tag"><span class="paper-badge p1">Paper 1</span></div>
+      <h3>Partnerships</h3>
+      <p>Appropriation account, current accounts (T-format), goodwill on change, revaluation, admission and retirement of partners.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('cashflow')">
+      <div class="tag"><span class="paper-badge p2">Paper 2</span></div>
+      <h3>Statement of Cash Flows</h3>
+      <p>Indirect method. All three sections — operating, investing, financing — with every possible entry and linkages to the IS and SoFP.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('budgets')">
+      <div class="tag"><span class="paper-badge p2">Paper 2</span></div>
+      <h3>All Budgets</h3>
+      <p>Sales → production → materials → labour → overhead → cash → master budget. Plus flexed budget and variance report.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('costing')">
+      <div class="tag"><span class="paper-badge p2">Paper 2</span></div>
+      <h3>Marginal & Absorption Costing</h3>
+      <p>Both IS formats, overhead apportionment, OAR calculation, over/under absorption, and the reconciliation between the two methods.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('variances')">
+      <div class="tag"><span class="paper-badge p2">Paper 2</span></div>
+      <h3>Standard Costing & Variances</h3>
+      <p>All material, labour and sales variances. Operating statement reconciling budgeted to actual profit. Always state F or A.</p>
+    </div>
+    <div class="home-card" onclick="showPanel('investment')">
+      <div class="tag"><span class="paper-badge p2">Paper 2</span></div>
+      <h3>Investment Appraisal</h3>
+      <p>Payback, ARR and NPV — complete worked formats with formulae, decision rules and comparison of all three methods.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-sofp">
+  <div class="page-header">
+    <h1>Statement of<br><em>Financial Position</em></h1>
+    <p>Every possible entry for both entity types. <span class="paper-badge p1">Paper 1</span></p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub(this,'sofp','sole')">Sole Trader</button>
+    <button class="sub-tab" onclick="showSub(this,'sofp','ltd')">Limited Company</button>
+  </div>
+
+  <div class="sub-panel active" id="sofp-sole">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">J Smith — Sole Trader</div>
+      <div>STATEMENT OF FINANCIAL POSITION</div>
+      <div>AS AT 31 DECEMBER 20XX</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>Cost £</th><th>Acc. dep. £</th><th>NBV £</th></tr></thead>
+      <tbody>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Non-current assets</td></tr>
+        <tr><td class="lh i1">Property</td><td>150,000</td><td class="neg">(20,000)</td><td>130,000</td></tr>
+        <tr><td class="lh i1">Equipment</td><td>40,000</td><td class="neg">(12,000)</td><td>28,000</td></tr>
+        <tr><td class="lh i1">Vehicles</td><td>18,000</td><td class="neg">(6,000)</td><td>12,000</td></tr>
+        <tr class="sub"><td></td><td>208,000</td><td class="neg">(38,000)</td><td>170,000</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Current assets</td></tr>
+        <tr><td class="lh i1">Inventories</td><td></td><td></td><td>14,200</td></tr>
+        <tr><td class="lh i1">Trade receivables</td><td></td><td>8,500</td><td></td></tr>
+        <tr><td class="lh i2">Less: provision for doubtful debts</td><td></td><td class="neg">(425)</td><td>8,075</td></tr>
+        <tr><td class="lh i1">Prepayment of expenses (other receivables)</td><td></td><td></td><td>600</td></tr>
+        <tr><td class="lh i1">Accrual of income (other receivables)</td><td></td><td></td><td>300</td></tr>
+        <tr><td class="lh i1">Cash and cash equivalents</td><td></td><td></td><td>2,150</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td>25,325</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Current liabilities</td></tr>
+        <tr><td class="lh i1">Trade payables</td><td></td><td></td><td class="neg">(5,200)</td></tr>
+        <tr><td class="lh i1">Accrual of expenses (other payables)</td><td></td><td></td><td class="neg">(800)</td></tr>
+        <tr><td class="lh i1">Prepayment of income (other payables)</td><td></td><td></td><td class="neg">(400)</td></tr>
+        <tr><td class="lh i1">Bank overdraft</td><td></td><td></td><td class="neg">(1,100)</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td class="neg">(7,500)</td></tr>
+        <tr class="tot hl"><td class="lh">Net current assets (working capital)</td><td></td><td></td><td>17,825</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Non-current liabilities</td></tr>
+        <tr><td class="lh i1">Loan</td><td></td><td></td><td class="neg">(50,000)</td></tr>
+        <tr class="sp"><td colspan="4"></td></tr>
+        <tr class="tot hl"><td class="lh">NET ASSETS</td><td></td><td></td><td>137,825</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Capital</td></tr>
+        <tr><td class="lh i1">Opening capital</td><td></td><td></td><td>128,000</td></tr>
+        <tr><td class="lh i1">Add: profit for the year</td><td></td><td></td><td>22,500</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td>150,500</td></tr>
+        <tr><td class="lh i1">Less: drawings (incl. goods for own use)</td><td></td><td></td><td class="neg">(12,675)</td></tr>
+        <tr class="tot hl"><td class="lh">TOTAL CAPITAL</td><td></td><td></td><td>137,825</td></tr>
+      </tbody>
+    </table>
+    <div class="notes" style="margin-top:16px;">
+      <p>Net assets must equal total capital — mismatch means an IS error, not a SoFP error</p>
+      <p>Bank overdraft is always a current liability — never shown as a negative bank asset</p>
+      <p>Provision for doubtful debts is deducted from trade receivables, not listed as a liability</p>
+      <p>Drawings includes goods taken for own use (at cost), also deducted from purchases in the IS</p>
+      <p>A loss for the year is deducted from opening capital</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="sofp-ltd">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">XYZ Limited</div>
+      <div>STATEMENT OF FINANCIAL POSITION</div>
+      <div>AS AT 31 DECEMBER 20XX</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>Cost/Reval £</th><th>Acc. dep. £</th><th>Carrying amt £</th></tr></thead>
+      <tbody>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Non-current assets — Intangible</td></tr>
+        <tr><td class="lh i1">Goodwill</td><td>30,000</td><td class="neg">(6,000)</td><td>24,000</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Non-current assets — Property, plant and equipment</td></tr>
+        <tr><td class="lh i1">Property</td><td>200,000</td><td class="neg">(40,000)</td><td>160,000</td></tr>
+        <tr><td class="lh i1">Machinery</td><td>60,000</td><td class="neg">(18,000)</td><td>42,000</td></tr>
+        <tr><td class="lh i1">Fixtures and fittings</td><td>15,000</td><td class="neg">(5,000)</td><td>10,000</td></tr>
+        <tr class="sub"><td></td><td>305,000</td><td class="neg">(69,000)</td><td>236,000</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Current assets</td></tr>
+        <tr><td class="lh i1">Inventory</td><td></td><td></td><td>21,000</td></tr>
+        <tr><td class="lh i1">Trade and other receivables</td><td></td><td>12,000</td><td></td></tr>
+        <tr><td class="lh i2">Less: provision for doubtful debts</td><td></td><td class="neg">(600)</td><td>11,400</td></tr>
+        <tr><td class="lh i1">Prepayments</td><td></td><td></td><td>900</td></tr>
+        <tr><td class="lh i1">Cash and cash equivalents</td><td></td><td></td><td>4,300</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td>37,600</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Current liabilities</td></tr>
+        <tr><td class="lh i1">Trade and other payables</td><td></td><td></td><td class="neg">(7,800)</td></tr>
+        <tr><td class="lh i1">Accruals</td><td></td><td></td><td class="neg">(1,200)</td></tr>
+        <tr><td class="lh i1">Bank overdraft</td><td></td><td></td><td class="neg">(2,000)</td></tr>
+        <tr><td class="lh i1">Tax liabilities</td><td></td><td></td><td class="neg">(3,500)</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td class="neg">(14,500)</td></tr>
+        <tr class="tot hl"><td class="lh">Net current assets (working capital)</td><td></td><td></td><td>23,100</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Non-current liabilities</td></tr>
+        <tr><td class="lh i1">Debentures</td><td></td><td></td><td class="neg">(80,000)</td></tr>
+        <tr class="sp"><td colspan="4"></td></tr>
+        <tr class="tot hl"><td class="lh">NET ASSETS</td><td></td><td></td><td>179,100</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:10px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Equity — Authorised share capital (memorandum only)</td></tr>
+        <tr><td class="lh i1 mut">500,000 ordinary shares of £1 each</td><td></td><td></td><td class="mut">500,000</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Equity — Issued share capital</td></tr>
+        <tr><td class="lh i1">Ordinary shares of £1 each, fully paid</td><td></td><td></td><td>100,000</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Equity — Capital reserves</td></tr>
+        <tr><td class="lh i1">Share premium</td><td></td><td></td><td>40,000</td></tr>
+        <tr><td class="lh i1">Revaluation reserve</td><td></td><td></td><td>15,000</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Equity — Revenue reserve</td></tr>
+        <tr><td class="lh i1">Retained earnings</td><td></td><td></td><td>24,100</td></tr>
+        <tr class="tot hl"><td class="lh">TOTAL EQUITY</td><td></td><td></td><td>179,100</td></tr>
+      </tbody>
+    </table>
+    <div class="examiner-box" style="margin-top:1.5rem;">
+      <h4>⚠ Examiner traps</h4>
+      <p><strong>Authorised share capital</strong> is shown for information only — adding it to the equity total is an immediate mark loss.</p>
+      <p><strong>Share premium</strong> is a capital reserve. It cannot fund dividends. Only retained earnings can.</p>
+      <p><strong>Revaluation reserve</strong> is unrealised — also a capital reserve, also cannot fund dividends.</p>
+      <p><strong>Tax liability</strong> figure must match corporation tax charged in the IS exactly.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-is">
+  <div class="page-header">
+    <h1><em>Income Statement</em></h1>
+    <p>Both entity types — every possible entry. <span class="paper-badge p1">Paper 1</span></p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub(this,'is','sole')">Sole Trader</button>
+    <button class="sub-tab" onclick="showSub(this,'is','ltd')">Limited Company</button>
+  </div>
+
+  <div class="sub-panel active" id="is-sole">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">J Smith — Sole Trader</div>
+      <div>INCOME STATEMENT</div><div>FOR THE YEAR ENDED 31 DECEMBER 20XX</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>£</th><th>£</th><th>£</th></tr></thead>
+      <tbody>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Revenue</td></tr>
+        <tr><td class="lh i1">Revenue (sales)</td><td></td><td></td><td>180,000</td></tr>
+        <tr><td class="lh i1">Less: sales returns / returns inwards</td><td></td><td></td><td class="neg">(3,200)</td></tr>
+        <tr class="sub"><td class="lh">Net revenue</td><td></td><td></td><td>176,800</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Cost of sales</td></tr>
+        <tr><td class="lh i1">Opening inventory</td><td></td><td>12,000</td><td></td></tr>
+        <tr><td class="lh i1">Purchases</td><td>90,000</td><td></td><td></td></tr>
+        <tr><td class="lh i2">Less: goods for own use</td><td class="neg">(500)</td><td></td><td></td></tr>
+        <tr><td class="lh i2">Less: purchases returns / returns outwards</td><td class="neg">(1,800)</td><td></td><td></td></tr>
+        <tr class="sub"><td class="lh i2">Net purchases</td><td></td><td>87,700</td><td></td></tr>
+        <tr><td class="lh i1">Add: carriage inwards</td><td></td><td>600</td><td></td></tr>
+        <tr class="sub"><td></td><td></td><td>100,300</td><td></td></tr>
+        <tr><td class="lh i1">Less: closing inventory</td><td></td><td class="neg">(14,200)</td><td></td></tr>
+        <tr class="sub"><td class="lh">Cost of sales</td><td></td><td></td><td class="neg">(86,100)</td></tr>
+        <tr class="tot hl"><td class="lh">GROSS PROFIT</td><td></td><td></td><td>90,700</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Add: other income</td></tr>
+        <tr><td class="lh i1">Discounts received</td><td></td><td></td><td>400</td></tr>
+        <tr><td class="lh i1">Reduction in provision for doubtful debts</td><td></td><td></td><td>150</td></tr>
+        <tr><td class="lh i1">Irrecoverable debts recovered</td><td></td><td></td><td>200</td></tr>
+        <tr><td class="lh i1">Profit on disposal of non-current assets</td><td></td><td></td><td>800</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td>92,250</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: expenses</td></tr>
+        <tr><td class="lh i1">Salaries and wages</td><td></td><td></td><td class="neg">(22,000)</td></tr>
+        <tr><td class="lh i1">Rent and rates</td><td></td><td></td><td class="neg">(6,000)</td></tr>
+        <tr><td class="lh i1">Heating and lighting</td><td></td><td></td><td class="neg">(1,400)</td></tr>
+        <tr><td class="lh i1">Vehicle running expenses</td><td></td><td></td><td class="neg">(3,200)</td></tr>
+        <tr><td class="lh i1">Telephone</td><td></td><td></td><td class="neg">(500)</td></tr>
+        <tr><td class="lh i1">Discounts allowed</td><td></td><td></td><td class="neg">(300)</td></tr>
+        <tr><td class="lh i1">Carriage outwards</td><td></td><td></td><td class="neg">(750)</td></tr>
+        <tr><td class="lh i1">Depreciation of non-current assets</td><td></td><td></td><td class="neg">(8,500)</td></tr>
+        <tr><td class="lh i1">Loss on disposal of non-current assets</td><td></td><td></td><td class="neg">(600)</td></tr>
+        <tr><td class="lh i1">Irrecoverable debts written off</td><td></td><td></td><td class="neg">(600)</td></tr>
+        <tr><td class="lh i1">Increase in provision for doubtful debts</td><td></td><td></td><td class="neg">(400)</td></tr>
+        <tr class="sub"><td class="lh">Total expenses</td><td></td><td></td><td class="neg">(44,250)</td></tr>
+        <tr class="tot hl"><td class="lh">PROFIT / (LOSS) FOR THE YEAR</td><td></td><td></td><td>48,000</td></tr>
+      </tbody>
+    </table>
+    <div class="notes" style="margin-top:16px;">
+      <p>Carriage inwards is inside cost of sales (getting goods to the business) — carriage outwards is an expense below gross profit</p>
+      <p>Goods for own use deducted from purchases at cost; also added to drawings in the SoFP capital section</p>
+      <p>Provision for doubtful debts: increase = expense; decrease = other income. Cannot have both in same year</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="is-ltd">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">XYZ Limited</div>
+      <div>INCOME STATEMENT</div><div>FOR THE YEAR ENDED 31 DECEMBER 20XX</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>£</th><th>£</th></tr></thead>
+      <tbody>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Revenue</td></tr>
+        <tr><td class="lh i1">Revenue (sales)</td><td></td><td>320,000</td></tr>
+        <tr><td class="lh i1">Less: sales returns / returns inwards</td><td></td><td class="neg">(4,000)</td></tr>
+        <tr class="sub"><td class="lh">Net revenue</td><td></td><td>316,000</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Cost of sales</td></tr>
+        <tr><td class="lh i1">Opening inventory</td><td>19,000</td><td></td></tr>
+        <tr><td class="lh i1">Net purchases + carriage inwards</td><td>158,300</td><td></td></tr>
+        <tr class="sub"><td></td><td>177,300</td><td></td></tr>
+        <tr><td class="lh i1">Less: closing inventory</td><td class="neg">(21,000)</td><td></td></tr>
+        <tr class="sub"><td class="lh">Cost of sales</td><td></td><td class="neg">(156,300)</td></tr>
+        <tr class="tot hl"><td class="lh">GROSS PROFIT</td><td></td><td>159,700</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Add: other income</td></tr>
+        <tr><td class="lh i1">Discounts received</td><td></td><td>700</td></tr>
+        <tr><td class="lh i1">Irrecoverable debts recovered</td><td></td><td>300</td></tr>
+        <tr><td class="lh i1">Reduction in provision for doubtful debts</td><td></td><td>200</td></tr>
+        <tr><td class="lh i1">Profit on disposal of non-current assets</td><td></td><td>1,200</td></tr>
+        <tr class="sub"><td></td><td></td><td>162,100</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: expenses</td></tr>
+        <tr><td class="lh i1">Distribution costs</td><td></td><td class="neg">(18,000)</td></tr>
+        <tr><td class="lh i1">Administration expenses</td><td></td><td class="neg">(24,000)</td></tr>
+        <tr><td class="lh i1">Discounts allowed</td><td></td><td class="neg">(500)</td></tr>
+        <tr><td class="lh i1">Depreciation of non-current assets</td><td></td><td class="neg">(14,000)</td></tr>
+        <tr><td class="lh i1">Loss on disposal of non-current assets</td><td></td><td class="neg">(600)</td></tr>
+        <tr><td class="lh i1">Irrecoverable debts written off</td><td></td><td class="neg">(900)</td></tr>
+        <tr><td class="lh i1">Increase in provision for doubtful debts</td><td></td><td class="neg">(400)</td></tr>
+        <tr class="sub"><td class="lh">Total expenses</td><td></td><td class="neg">(58,400)</td></tr>
+        <tr class="tot hl"><td class="lh">PROFIT / (LOSS) FROM OPERATIONS</td><td></td><td>103,700</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: finance costs</td></tr>
+        <tr><td class="lh i1">Debenture / loan interest payable</td><td></td><td class="neg">(6,000)</td></tr>
+        <tr class="tot hl"><td class="lh">PROFIT / (LOSS) BEFORE TAX</td><td></td><td>97,700</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: taxation</td></tr>
+        <tr><td class="lh i1">Corporation tax</td><td></td><td class="neg">(19,540)</td></tr>
+        <tr class="tot hl"><td class="lh">PROFIT / (LOSS) FOR THE YEAR AFTER TAX</td><td></td><td>78,160</td></tr>
+      </tbody>
+    </table>
+    <div class="examiner-box" style="margin-top:1.5rem;">
+      <h4>⚠ The three-subtotal rule — limited company only</h4>
+      <p><strong>1. Gross profit</strong> → <strong>2. Profit from operations</strong> → <strong>3. Profit before tax</strong> → <strong>4. Profit after tax.</strong> A sole trader has none of steps 2–4. Finance costs and corporation tax on a sole trader IS will lose marks immediately. Dividends never appear here on any entity — they go in the SoCE.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-soce">
+  <div class="page-header">
+    <h1>Statement of Changes<br><em>in Equity</em></h1>
+    <p>Limited company only — every possible movement across all five columns. <span class="paper-badge p1">Paper 1</span></p>
+  </div>
+  <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+    <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">XYZ Limited</div>
+    <div>STATEMENT OF CHANGES IN EQUITY</div><div>FOR THE YEAR ENDED 31 DECEMBER 20XX</div>
+  </div>
+  <div style="overflow-x:auto;">
+  <table class="at">
+    <thead>
+      <tr>
+        <th class="lh" style="min-width:160px;"></th>
+        <th>Share capital £</th>
+        <th>Share premium £</th>
+        <th>Revaluation reserve £</th>
+        <th>Retained earnings £</th>
+        <th>Total equity £</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl"><td class="lh">Balance at 1 January 20XX</td><td>80,000</td><td>20,000</td><td>10,000</td><td>14,940</td><td>124,940</td></tr>
+      <tr class="sp"><td colspan="6"></td></tr>
+      <tr><td class="lh i1">Issue of ordinary shares</td><td>20,000</td><td>20,000</td><td>—</td><td>—</td><td>40,000</td></tr>
+      <tr><td class="lh i1">Revaluation of non-current assets</td><td>—</td><td>—</td><td>5,000</td><td>—</td><td>5,000</td></tr>
+      <tr><td class="lh i1">Profit for the year after tax</td><td>—</td><td>—</td><td>—</td><td>78,160</td><td>78,160</td></tr>
+      <tr><td class="lh i1 neg">Dividends paid — interim</td><td>—</td><td>—</td><td>—</td><td class="neg">(5,000)</td><td class="neg">(5,000)</td></tr>
+      <tr><td class="lh i1 neg">Dividends paid — final</td><td>—</td><td>—</td><td>—</td><td class="neg">(7,000)</td><td class="neg">(7,000)</td></tr>
+      <tr class="sp"><td colspan="6"></td></tr>
+      <tr class="tot hl"><td class="lh">Balance at 31 December 20XX</td><td>100,000</td><td>40,000</td><td>15,000</td><td>81,100</td><td>236,100</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="formula" style="margin-top:16px;">Retained earnings closing = Opening RE + Profit after tax − Interim dividend − Final dividend</div>
+  <div class="examiner-box" style="margin-top:1rem;">
+    <h4>⚠ Critical rules</h4>
+    <p><strong>Proposed dividends not yet paid do not appear here</strong> — only dividends actually paid in the period.</p>
+    <p><strong>Revaluation reserve cannot fund dividends</strong> — it is unrealised. Only retained earnings can.</p>
+    <p><strong>Share issue splits</strong>: nominal value → share capital column; excess above nominal → share premium column.</p>
+    <p><strong>Closing balances must match the SoFP equity section exactly</strong> — this is your cross-check.</p>
+  </div>
+</div>
+
+<div class="panel" id="panel-partnership">
+  <div class="page-header">
+    <h1><em>Partnerships</em></h1>
+    <p>Appropriation account, current accounts, and all change scenarios. <span class="paper-badge p1">Paper 1</span></p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub(this,'partnership','approp')">Appropriation Account</button>
+    <button class="sub-tab" onclick="showSub(this,'partnership','current')">Current Accounts</button>
+    <button class="sub-tab" onclick="showSub(this,'partnership','changes')">Changes in Partnership</button>
+  </div>
+
+  <div class="sub-panel active" id="partnership-approp">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">Smith, Jones and Patel</div>
+      <div>PARTNERSHIP APPROPRIATION ACCOUNT — Year ended 31 December 20XX</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>Smith £</th><th>Jones £</th><th>Patel £</th><th>Total £</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td class="lh">Profit for the year (from IS)</td><td></td><td></td><td></td><td>95,000</td></tr>
+        <tr><td class="lh" colspan="5" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: salaries</td></tr>
+        <tr><td class="lh i1">Salary — Smith</td><td>18,000</td><td>—</td><td>—</td><td class="neg">(18,000)</td></tr>
+        <tr><td class="lh i1">Salary — Jones</td><td>—</td><td>15,000</td><td>—</td><td class="neg">(15,000)</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td></td><td>62,000</td></tr>
+        <tr><td class="lh" colspan="5" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: interest on capital</td></tr>
+        <tr><td class="lh i1">Smith (5% × £60,000)</td><td>3,000</td><td>—</td><td>—</td><td class="neg">(3,000)</td></tr>
+        <tr><td class="lh i1">Jones (5% × £40,000)</td><td>—</td><td>2,000</td><td>—</td><td class="neg">(2,000)</td></tr>
+        <tr><td class="lh i1">Patel (5% × £30,000)</td><td>—</td><td>—</td><td>1,500</td><td class="neg">(1,500)</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td></td><td>55,500</td></tr>
+        <tr><td class="lh" colspan="5" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Add: interest on drawings</td></tr>
+        <tr><td class="lh i1">Smith</td><td class="neg">(400)</td><td>—</td><td>—</td><td>400</td></tr>
+        <tr><td class="lh i1">Jones</td><td>—</td><td class="neg">(300)</td><td>—</td><td>300</td></tr>
+        <tr><td class="lh i1">Patel</td><td>—</td><td>—</td><td class="neg">(200)</td><td>200</td></tr>
+        <tr class="sub"><td></td><td></td><td></td><td></td><td>56,400</td></tr>
+        <tr><td class="lh" colspan="5" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Residual profit — PSR 3:2:1</td></tr>
+        <tr><td class="lh i1">Smith (3/6)</td><td>28,200</td><td>—</td><td>—</td><td class="neg">(28,200)</td></tr>
+        <tr><td class="lh i1">Jones (2/6)</td><td>—</td><td>18,800</td><td>—</td><td class="neg">(18,800)</td></tr>
+        <tr><td class="lh i1">Patel (1/6)</td><td>—</td><td>—</td><td>9,400</td><td class="neg">(9,400)</td></tr>
+        <tr class="sp"><td colspan="5"></td></tr>
+        <tr class="tot hl"><td class="lh">Total appropriated</td><td>48,800</td><td>36,500</td><td>9,700</td><td>95,000</td></tr>
+      </tbody>
+    </table>
+    <div class="notes" style="margin-top:12px;">
+      <p>Salaries and interest on capital are appropriations — never expenses on the IS</p>
+      <p>Interest on drawings is added back to profit available (increases residual) — shown on the debit side of current accounts</p>
+      <p>Residual profit/loss is always the final step, split in the PSR</p>
+      <p>The three partner columns must sum to equal profit for the year</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="partnership-current">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">Partners' Current Accounts (T-format)</div>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="at">
+      <thead>
+        <tr>
+          <th class="lh">DR side</th><th>Smith £</th><th>Jones £</th><th>Patel £</th>
+          <th class="lh" style="padding-left:20px;">CR side</th><th>Smith £</th><th>Jones £</th><th>Patel £</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lh i1">Drawings</td><td>20,000</td><td>16,000</td><td>8,000</td><td class="lh i1" style="padding-left:20px;">Balance b/d</td><td>1,200</td><td>800</td><td>500</td></tr>
+        <tr><td class="lh i1">Goods for own use</td><td>500</td><td>—</td><td>—</td><td class="lh i1" style="padding-left:20px;">Salary</td><td>18,000</td><td>15,000</td><td>—</td></tr>
+        <tr><td class="lh i1">Interest on drawings</td><td>400</td><td>300</td><td>200</td><td class="lh i1" style="padding-left:20px;">Interest on capital</td><td>3,000</td><td>2,000</td><td>1,500</td></tr>
+        <tr><td class="lh i1">Balance c/d</td><td>49,100</td><td>37,300</td><td>11,500</td><td class="lh i1" style="padding-left:20px;">Share of profit</td><td>48,800</td><td>36,500</td><td>9,700</td></tr>
+        <tr class="tot"><td></td><td>70,000</td><td>53,600</td><td>19,700</td><td style="padding-left:20px;"></td><td>71,000</td><td>54,300</td><td>11,700</td></tr>
+        <tr class="sp"><td colspan="8"></td></tr>
+        <tr class="hl"><td class="lh">Balance b/d</td><td>49,100</td><td>37,300</td><td>11,500</td><td colspan="4"></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="notes" style="margin-top:12px;">
+      <p>Debit side: drawings, goods for own use, interest on drawings, share of loss, debit balance b/d</p>
+      <p>Credit side: salary, interest on capital, share of profit, credit balance b/d</p>
+      <p>A debit balance = partner has overdrawn — deducted from their capital on the SoFP</p>
+      <p>Capital accounts are fixed and permanent; current accounts fluctuate year to year</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="partnership-changes">
+    <div class="sec"><h2>Goodwill — raise in old ratio, write off in new ratio</h2></div>
+    <div class="formula">Step 1: Dr Goodwill A/c — Cr Capital accounts in OLD PSR</div>
+    <div class="formula">Step 2: Dr Capital accounts in NEW PSR — Cr Goodwill A/c</div>
+    <div class="notes"><p>Net effect on each capital account = share received in step 1 minus share paid in step 2</p><p>Goodwill is raised then immediately written off — it does not remain on the SoFP</p></div>
+    <div class="sec"><h2>Revaluation of assets</h2></div>
+    <div class="formula">Asset rises: Dr Asset account → Cr Revaluation account</div>
+    <div class="formula">Asset falls: Dr Revaluation account → Cr Asset account</div>
+    <div class="formula">Net gain: Dr Revaluation account → Cr Capital accounts (OLD PSR)</div>
+    <div class="formula">Net loss: Dr Capital accounts (OLD PSR) → Cr Revaluation account</div>
+    <div class="notes"><p>Always use the OLD profit-sharing ratio — before any change takes effect</p></div>
+    <div class="sec"><h2>Admission of new partner</h2></div>
+    <div class="notes">
+      <p>New partner introduces capital: Dr Bank/Asset, Cr Capital — new partner</p>
+      <p>Raise and write off goodwill (old then new PSR)</p>
+      <p>Revalue assets (old PSR)</p>
+      <p>New PSR must be stated in revised partnership agreement</p>
+    </div>
+    <div class="sec"><h2>Retirement of a partner</h2></div>
+    <div class="notes">
+      <p>Split profit to date of retirement (time-apportion if mid-year)</p>
+      <p>Raise and write off goodwill; revalue assets — all in old PSR</p>
+      <p>Retiring partner's capital + current account = amount owed</p>
+      <p>Settlement: cash, or transfer to loan account, or combination</p>
+    </div>
+    <div class="sec"><h2>SoFP capital section</h2></div>
+    <div style="overflow-x:auto;margin-top:8px;">
+    <table class="at"><thead><tr><th class="lh"></th><th>Smith £</th><th>Jones £</th><th>Patel £</th><th>Total £</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td class="lh">Capital accounts</td><td>60,000</td><td>40,000</td><td>30,000</td><td>130,000</td></tr>
+      <tr><td class="lh">Current accounts</td><td>49,100</td><td>37,300</td><td>11,500</td><td>97,900</td></tr>
+      <tr class="tot hl"><td class="lh">Total capital</td><td>109,100</td><td>77,300</td><td>41,500</td><td>227,900</td></tr>
+    </tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-cashflow">
+  <div class="page-header">
+    <h1>Statement of<br><em>Cash Flows</em></h1>
+    <p>Limited company — indirect method — every possible entry. <span class="paper-badge p2">Paper 2</span></p>
+  </div>
+  <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+    <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">XYZ Limited</div>
+    <div>STATEMENT OF CASH FLOWS</div><div>FOR THE YEAR ENDED 31 DECEMBER 20XX</div>
+  </div>
+  <table class="at">
+    <thead><tr><th class="lh"></th><th>£</th><th>£</th></tr></thead>
+    <tbody>
+      <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Cash flows from operating activities</td></tr>
+      <tr><td class="lh i1">Profit from operations</td><td></td><td>103,700</td></tr>
+      <tr><td class="lh i1" style="color:var(--text2);font-size:11.5px;padding-left:24px;font-style:italic;" colspan="3">Add back non-cash charges</td></tr>
+      <tr><td class="lh i2">Depreciation</td><td>14,000</td><td></td></tr>
+      <tr><td class="lh i2">Loss on disposal of NCA</td><td>600</td><td></td></tr>
+      <tr><td class="lh i2">Increase in provision for doubtful debts</td><td>400</td><td></td></tr>
+      <tr><td class="lh i2 neg">Profit on disposal of NCA</td><td class="neg">(1,200)</td><td></td></tr>
+      <tr><td class="lh i1" style="color:var(--text2);font-size:11.5px;font-style:italic;" colspan="3">Changes in working capital</td></tr>
+      <tr><td class="lh i2">Decrease in inventory</td><td>2,000</td><td></td></tr>
+      <tr><td class="lh i2">Decrease in trade receivables</td><td>1,500</td><td></td></tr>
+      <tr><td class="lh i2">Increase in trade payables</td><td>900</td><td></td></tr>
+      <tr class="sub"><td class="lh i1">Cash generated from operations</td><td></td><td>121,900</td></tr>
+      <tr><td class="lh i2 neg">Interest paid</td><td></td><td class="neg">(6,000)</td></tr>
+      <tr><td class="lh i2 neg">Corporation tax paid</td><td></td><td class="neg">(18,000)</td></tr>
+      <tr class="tot hl"><td class="lh">Net cash from operating activities</td><td></td><td>97,900</td></tr>
+      <tr><td class="lh" colspan="3" style="padding-top:10px;font-weight:600;color:var(--yellow);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Cash flows from investing activities</td></tr>
+      <tr><td class="lh i1 neg">Purchase of non-current assets</td><td></td><td class="neg">(45,000)</td></tr>
+      <tr><td class="lh i1">Proceeds from disposal of non-current assets</td><td></td><td>8,400</td></tr>
+      <tr><td class="lh i1 neg">Purchase of investments</td><td></td><td class="neg">(5,000)</td></tr>
+      <tr><td class="lh i1">Proceeds from sale of investments</td><td></td><td>3,000</td></tr>
+      <tr class="tot hl"><td class="lh">Net cash used in investing activities</td><td></td><td class="neg">(38,600)</td></tr>
+      <tr><td class="lh" colspan="3" style="padding-top:10px;font-weight:600;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Cash flows from financing activities</td></tr>
+      <tr><td class="lh i1">Proceeds from issue of share capital</td><td></td><td>20,000</td></tr>
+      <tr><td class="lh i1">Proceeds from issue of debentures / long-term loans</td><td></td><td>15,000</td></tr>
+      <tr><td class="lh i1 neg">Repayment of debentures / long-term loans</td><td></td><td class="neg">(10,000)</td></tr>
+      <tr><td class="lh i1 neg">Dividends paid</td><td></td><td class="neg">(12,000)</td></tr>
+      <tr class="tot hl"><td class="lh">Net cash from financing activities</td><td></td><td>13,000</td></tr>
+      <tr class="sp"><td colspan="3"></td></tr>
+      <tr class="tot hl"><td class="lh">Net increase / (decrease) in cash and cash equivalents</td><td></td><td>72,300</td></tr>
+      <tr><td class="lh i1">Cash and cash equivalents at start of year</td><td></td><td>8,200</td></tr>
+      <tr class="tot hl"><td class="lh">Cash and cash equivalents at end of year</td><td></td><td>80,500</td></tr>
+    </tbody>
+  </table>
+  <div class="examiner-box" style="margin-top:1.5rem;">
+    <h4>⚠ Most penalised errors</h4>
+    <p><strong>Starting figure must be profit from operations</strong> — before interest and tax. Starting from profit before tax then also deducting interest = double counting.</p>
+    <p><strong>Tax paid ≠ this year's tax charge</strong> — use last year's tax liability from the opening SoFP.</p>
+    <p><strong>Disposal proceeds = carrying amount ± profit/loss.</strong> The profit/loss itself is a non-cash adjustment in section 1 — do not put it in section 2.</p>
+    <p><strong>Working capital direction:</strong> increase in asset = outflow (negative); increase in liability = inflow (positive).</p>
+    <p><strong>Dividends paid go in financing</strong> — not operating.</p>
+  </div>
+</div>
+
+<div class="panel" id="panel-budgets">
+  <div class="page-header">
+    <h1><em>All Budgets</em></h1>
+    <p>Complete budget chain from sales to master budget, plus flexed budget. <span class="paper-badge p2">Paper 2</span></p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub(this,'budgets','chain')">Budget Chain</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','sales')">Sales</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','production')">Production</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','materials')">Materials</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','labour')">Labour</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','overhead2')">Overhead</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','cash')">Cash</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','master')">Master</button>
+    <button class="sub-tab" onclick="showSub(this,'budgets','flexed')">Flexed</button>
+  </div>
+
+  <div class="sub-panel active" id="budgets-chain">
+    <div class="chain">
+      <div class="chain-box">1. Principal budget factor<span>limiting constraint (usually sales)</span></div>
+      <div class="chain-arr">→</div>
+      <div class="chain-box">2. Sales budget<span>units × price</span></div>
+      <div class="chain-arr">→</div>
+      <div class="chain-box">3. Production budget<span>units to make</span></div>
+      <div class="chain-arr">→</div>
+      <div class="chain-box">4. Materials budget<span>qty and cost</span></div>
+    </div>
+    <div class="chain" style="margin-top:6px;">
+      <div class="chain-box">5. Labour budget<span>hours and cost</span></div>
+      <div class="chain-arr">→</div>
+      <div class="chain-box">6. Overhead budget<span>fixed + variable</span></div>
+      <div class="chain-arr">→</div>
+      <div class="chain-box">7. Cash budget<span>actual cash timing</span></div>
+      <div class="chain-arr">→</div>
+      <div class="chain-box">8. Master budget<span>budgeted IS + SoFP</span></div>
+    </div>
+    <div class="formula" style="margin-top:16px;">Production = Sales units + Closing FG inventory − Opening FG inventory</div>
+    <div class="formula">Materials purchased (kg) = Usage + Closing RM stock − Opening RM stock</div>
+    <div class="formula">Labour hours = Production units × Standard hours per unit</div>
+    <div class="formula">Variable overhead = Production units × Variable OAR per unit</div>
+  </div>
+
+  <div class="sub-panel" id="budgets-sales">
+    <table class="at"><thead><tr><th class="lh"></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td class="lh">Budgeted sales (units)</td><td>4,000</td><td>5,000</td><td>6,000</td><td>5,000</td><td>20,000</td></tr>
+      <tr><td class="lh">Selling price per unit (£)</td><td>25.00</td><td>25.00</td><td>25.00</td><td>25.00</td><td>—</td></tr>
+      <tr class="tot hl"><td class="lh">Sales revenue (£)</td><td>100,000</td><td>125,000</td><td>150,000</td><td>125,000</td><td>500,000</td></tr>
+    </tbody></table>
+    <div class="notes" style="margin-top:12px;"><p>Starting point — determines everything downstream</p><p>Revenue feeds the budgeted IS; cash timing feeds the cash budget</p></div>
+  </div>
+
+  <div class="sub-panel" id="budgets-production">
+    <table class="at"><thead><tr><th class="lh"></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td class="lh">Budgeted sales (units)</td><td>4,000</td><td>5,000</td><td>6,000</td><td>5,000</td><td>20,000</td></tr>
+      <tr><td class="lh">Add: closing FG inventory required</td><td>500</td><td>600</td><td>500</td><td>400</td><td>—</td></tr>
+      <tr class="sub"><td></td><td>4,500</td><td>5,600</td><td>6,500</td><td>5,400</td><td>—</td></tr>
+      <tr><td class="lh neg">Less: opening FG inventory</td><td class="neg">(400)</td><td class="neg">(500)</td><td class="neg">(600)</td><td class="neg">(500)</td><td>—</td></tr>
+      <tr class="tot hl"><td class="lh">Units to be produced</td><td>4,100</td><td>5,100</td><td>5,900</td><td>4,900</td><td>20,000</td></tr>
+    </tbody></table>
+    <div class="notes" style="margin-top:12px;"><p>Opening inventory of one period = closing inventory of the previous period</p><p>Production units drive materials, labour and overhead budgets</p></div>
+  </div>
+
+  <div class="sub-panel" id="budgets-materials">
+    <div class="sec"><h2>Part A — Materials usage budget</h2></div>
+    <table class="at"><thead><tr><th class="lh"></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td class="lh">Units to be produced</td><td>4,100</td><td>5,100</td><td>5,900</td><td>4,900</td><td>20,000</td></tr>
+      <tr><td class="lh">Standard material per unit (kg)</td><td>3</td><td>3</td><td>3</td><td>3</td><td>—</td></tr>
+      <tr class="tot hl"><td class="lh">Materials required (kg)</td><td>12,300</td><td>15,300</td><td>17,700</td><td>14,700</td><td>60,000</td></tr>
+    </tbody></table>
+    <div class="sec"><h2>Part B — Materials purchases budget</h2></div>
+    <table class="at"><thead><tr><th class="lh"></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td class="lh">Materials required for production (kg)</td><td>12,300</td><td>15,300</td><td>17,700</td><td>14,700</td><td>60,000</td></tr>
+      <tr><td class="lh">Add: closing RM inventory required (kg)</td><td>1,530</td><td>1,770</td><td>1,470</td><td>1,200</td><td>—</td></tr>
+      <tr class="sub"><td></td><td>13,830</td><td>17,070</td><td>19,170</td><td>15,900</td><td>—</td></tr>
+      <tr><td class="lh neg">Less: opening RM inventory (kg)</td><td class="neg">(1,200)</td><td class="neg">(1,530)</td><td class="neg">(1,770)</td><td class="neg">(1,470)</td><td>—</td></tr>
+      <tr class="sub hl"><td class="lh">Materials to be purchased (kg)</td><td>12,630</td><td>15,540</td><td>17,400</td><td>14,430</td><td>60,000</td></tr>
+      <tr><td class="lh">Cost per kg (£)</td><td>4.00</td><td>4.00</td><td>4.00</td><td>4.00</td><td>—</td></tr>
+      <tr class="tot hl"><td class="lh">Materials purchases cost (£)</td><td>50,520</td><td>62,160</td><td>69,600</td><td>57,720</td><td>240,000</td></tr>
+    </tbody></table>
+    <div class="notes" style="margin-top:12px;"><p>Materials cost in IS = usage × cost per kg — NOT purchases cost</p><p>Purchases cost feeds cash budget adjusted for supplier credit terms</p></div>
+  </div>
+
+  <div class="sub-panel" id="budgets-labour">
+    <table class="at"><thead><tr><th class="lh"></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td class="lh">Units to be produced</td><td>4,100</td><td>5,100</td><td>5,900</td><td>4,900</td><td>20,000</td></tr>
+      <tr><td class="lh">Standard direct labour hours per unit</td><td>2.0</td><td>2.0</td><td>2.0</td><td>2.0</td><td>—</td></tr>
+      <tr class="sub hl"><td class="lh">Total direct labour hours required</td><td>8,200</td><td>10,200</td><td>11,800</td><td>9,800</td><td>40,000</td></tr>
+      <tr><td class="lh">Standard rate per hour (£)</td><td>12.00</td><td>12.00</td><td>12.00</td><td>12.00</td><td>—</td></tr>
+      <tr class="tot hl"><td class="lh">Direct labour cost (£)</td><td>98,400</td><td>122,400</td><td>141,600</td><td>117,600</td><td>480,000</td></tr>
+    </tbody></table>
+    <div class="notes" style="margin-top:12px;"><p>Always round UP workers when calculating headcount — you cannot have half a worker</p><p>Labour is usually paid in the same month — no timing lag in cash budget</p></div>
+  </div>
+
+  <div class="sub-panel" id="budgets-overhead2">
+    <table class="at"><thead><tr><th class="lh"></th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td class="lh" colspan="6" style="font-weight:600;padding-top:8px;padding-bottom:4px;">Variable overheads</td></tr>
+      <tr><td class="lh i1">Variable overhead (£2.00/unit)</td><td>8,200</td><td>10,200</td><td>11,800</td><td>9,800</td><td>40,000</td></tr>
+      <tr><td class="lh" colspan="6" style="font-weight:600;padding-top:8px;padding-bottom:4px;">Fixed overheads</td></tr>
+      <tr><td class="lh i1">Depreciation</td><td>5,000</td><td>5,000</td><td>5,000</td><td>5,000</td><td>20,000</td></tr>
+      <tr><td class="lh i1">Supervisors' salaries</td><td>8,000</td><td>8,000</td><td>8,000</td><td>8,000</td><td>32,000</td></tr>
+      <tr><td class="lh i1">Rent and rates</td><td>3,000</td><td>3,000</td><td>3,000</td><td>3,000</td><td>12,000</td></tr>
+      <tr><td class="lh i1">Other fixed overheads</td><td>4,000</td><td>4,000</td><td>4,000</td><td>4,000</td><td>16,000</td></tr>
+      <tr class="sub"><td class="lh">Total fixed overheads</td><td>20,000</td><td>20,000</td><td>20,000</td><td>20,000</td><td>80,000</td></tr>
+      <tr class="tot hl"><td class="lh">Total production overhead (£)</td><td>28,200</td><td>30,200</td><td>31,800</td><td>29,800</td><td>120,000</td></tr>
+    </tbody></table>
+    <div class="notes" style="margin-top:12px;"><p>Depreciation is in the overhead budget but NOT in the cash budget</p><p>Cash overhead payments = total overhead minus all non-cash items</p></div>
+  </div>
+
+  <div class="sub-panel" id="budgets-cash">
+    <table class="at"><thead><tr><th class="lh"></th><th>Jan £</th><th>Feb £</th><th>Mar £</th></tr></thead>
+    <tbody>
+      <tr><td class="lh" colspan="4" style="font-weight:600;padding-top:8px;border-bottom:1px solid var(--border);">Receipts</td></tr>
+      <tr><td class="lh i1">Cash sales</td><td>8,000</td><td>9,000</td><td>10,000</td></tr>
+      <tr><td class="lh i1">Receipts from credit customers</td><td>22,000</td><td>24,000</td><td>26,000</td></tr>
+      <tr><td class="lh i1">Proceeds from sale of NCA</td><td>5,000</td><td>—</td><td>—</td></tr>
+      <tr><td class="lh i1">Loan received</td><td>—</td><td>20,000</td><td>—</td></tr>
+      <tr class="sub hl"><td class="lh">Total receipts</td><td>35,000</td><td>53,000</td><td>36,000</td></tr>
+      <tr><td class="lh" colspan="4" style="font-weight:600;padding-top:8px;border-bottom:1px solid var(--border);">Payments</td></tr>
+      <tr><td class="lh i1">Cash purchases</td><td class="neg">(4,000)</td><td class="neg">(4,500)</td><td class="neg">(5,000)</td></tr>
+      <tr><td class="lh i1">Payments to credit suppliers</td><td class="neg">(14,000)</td><td class="neg">(15,000)</td><td class="neg">(16,000)</td></tr>
+      <tr><td class="lh i1">Wages and salaries</td><td class="neg">(6,000)</td><td class="neg">(6,000)</td><td class="neg">(6,500)</td></tr>
+      <tr><td class="lh i1">Rent and rates</td><td class="neg">(2,000)</td><td class="neg">(2,000)</td><td class="neg">(2,000)</td></tr>
+      <tr><td class="lh i1">Overheads (excluding depreciation)</td><td class="neg">(3,000)</td><td class="neg">(3,200)</td><td class="neg">(3,100)</td></tr>
+      <tr><td class="lh i1">Purchase of non-current assets</td><td>—</td><td class="neg">(12,000)</td><td>—</td></tr>
+      <tr class="sub hl"><td class="lh">Total payments</td><td class="neg">(29,000)</td><td class="neg">(42,700)</td><td class="neg">(32,600)</td></tr>
+      <tr class="sp"><td colspan="4"></td></tr>
+      <tr class="tot hl"><td class="lh">Net cash flow</td><td>6,000</td><td>10,300</td><td>3,400</td></tr>
+      <tr><td class="lh i1">Opening balance</td><td>2,000</td><td>8,000</td><td>18,300</td></tr>
+      <tr class="tot hl"><td class="lh">Closing balance</td><td>8,000</td><td>18,300</td><td>21,700</td></tr>
+    </tbody>
+  </table>
+  <div class="examiner-box" style="margin-top:1.5rem;">
+    <h4>⚠ Examiner traps</h4>
+    <p><strong>Depreciation is never a cash flow</strong> — always deduct it from total overheads before entering the payment figure.</p>
+    <p><strong>Timing delays:</strong> Pay close attention to supplier credit terms (e.g., 50% paid in the month of purchase, 50% the following month).</p>
+  </div>
+</div>
+
+  <div class="sub-panel" id="budgets-master">
+    <div class="sec"><h2>Master Budget</h2></div>
+    <div class="notes" style="margin-top:12px;">
+      <p>The Master Budget consolidates all functional budgets into final pro forma financial statements.</p>
+      <p><strong>1. Budgeted Income Statement:</strong> Summarizes expected revenues (from Sales Budget) against expected costs (from Materials, Labour, and Overhead Budgets) to forecast profit.</p>
+      <p><strong>2. Budgeted Statement of Financial Position:</strong> Projects assets, liabilities, and equity at the end of the period, utilizing closing balances from the Cash Budget and Inventory Budgets.</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="budgets-flexed">
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>Original Budget (10,000 units) £</th><th>Flexed Budget (12,000 units) £</th><th>Actual Results (12,000 units) £</th><th>Variance £</th></tr></thead>
+      <tbody>
+        <tr><td class="lh">Sales Revenue</td><td>100,000</td><td>120,000</td><td>118,000</td><td class="neg">2,000 A</td></tr>
+        <tr><td class="lh i1">Direct Materials</td><td class="neg">(30,000)</td><td class="neg">(36,000)</td><td class="neg">(38,000)</td><td class="neg">2,000 A</td></tr>
+        <tr><td class="lh i1">Direct Labour</td><td class="neg">(40,000)</td><td class="neg">(48,000)</td><td class="neg">(46,000)</td><td class="pos">2,000 F</td></tr>
+        <tr><td class="lh i1">Variable Overheads</td><td class="neg">(10,000)</td><td class="neg">(12,000)</td><td class="neg">(13,000)</td><td class="neg">1,000 A</td></tr>
+        <tr><td class="lh i1">Fixed Overheads</td><td class="neg">(15,000)</td><td class="neg">(15,000)</td><td class="neg">(16,000)</td><td class="neg">1,000 A</td></tr>
+        <tr class="tot hl"><td class="lh">Operating Profit</td><td>5,000</td><td>9,000</td><td>5,000</td><td class="neg">4,000 A</td></tr>
+      </tbody>
+    </table>
+    <div class="notes" style="margin-top:12px;">
+      <p>A Flexed Budget scales the original budget to the ACTUAL activity level to make a fair, like-for-like variance comparison.</p>
+      <p>Variable costs scale proportionally with volume; Fixed costs remain the same as the original budget unless they are stepped.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-costing">
+  <div class="page-header">
+    <h1>Marginal &<br><em>Absorption Costing</em></h1>
+    <p>Full income statement formats and profit reconciliation. <span class="paper-badge p2">Paper 2</span></p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub(this,'costing','marginal')">Marginal Costing IS</button>
+    <button class="sub-tab" onclick="showSub(this,'costing','absorption')">Absorption Costing IS</button>
+    <button class="sub-tab" onclick="showSub(this,'costing','recon')">Reconciliation</button>
+  </div>
+
+  <div class="sub-panel active" id="costing-marginal">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">Marginal Costing</div>
+      <div>INCOME STATEMENT</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>£</th><th>£</th></tr></thead>
+      <tbody>
+        <tr><td class="lh i1">Sales revenue</td><td></td><td>150,000</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: Variable costs</td></tr>
+        <tr><td class="lh i1">Opening inventory (at variable cost)</td><td>12,000</td><td></td></tr>
+        <tr><td class="lh i1">Variable production costs</td><td>60,000</td><td></td></tr>
+        <tr><td class="lh i1">Less: Closing inventory (at variable cost)</td><td class="neg">(15,000)</td><td></td></tr>
+        <tr class="sub"><td class="lh">Variable cost of sales</td><td></td><td class="neg">(57,000)</td></tr>
+        <tr><td class="lh i1">Variable selling/admin costs</td><td></td><td class="neg">(8,000)</td></tr>
+        <tr class="tot hl"><td class="lh">TOTAL CONTRIBUTION</td><td></td><td>85,000</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: Fixed costs</td></tr>
+        <tr><td class="lh i1">Fixed production overheads</td><td></td><td class="neg">(30,000)</td></tr>
+        <tr><td class="lh i1">Fixed selling/admin overheads</td><td></td><td class="neg">(15,000)</td></tr>
+        <tr class="tot hl"><td class="lh">PROFIT FOR THE PERIOD</td><td></td><td>40,000</td></tr>
+      </tbody>
+    </table>
+    <div class="notes" style="margin-top:12px;">
+      <p>Contribution is the key subtotal. Fixed costs are treated as period costs and deducted in full.</p>
+      <p>Inventory is valued using ONLY variable production costs.</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="costing-absorption">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">Absorption Costing</div>
+      <div>INCOME STATEMENT</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>£</th><th>£</th></tr></thead>
+      <tbody>
+        <tr><td class="lh i1">Sales revenue</td><td></td><td>150,000</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: Cost of sales</td></tr>
+        <tr><td class="lh i1">Opening inventory (at full production cost)</td><td>16,000</td><td></td></tr>
+        <tr><td class="lh i1">Variable production costs</td><td>60,000</td><td></td></tr>
+        <tr><td class="lh i1">Fixed production overheads absorbed</td><td>32,000</td><td></td></tr>
+        <tr><td class="lh i1">Less: Closing inventory (at full production cost)</td><td class="neg">(20,000)</td><td></td></tr>
+        <tr class="sub"><td class="lh">Production cost of sales</td><td></td><td class="neg">(88,000)</td></tr>
+        <tr><td class="lh i1">Add: Under-absorbed overheads / Less: Over-absorbed</td><td></td><td class="pos">2,000</td></tr>
+        <tr class="tot hl"><td class="lh">GROSS PROFIT</td><td></td><td>64,000</td></tr>
+        <tr><td class="lh" colspan="3" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Less: Non-production overheads</td></tr>
+        <tr><td class="lh i1">Variable selling/admin costs</td><td></td><td class="neg">(8,000)</td></tr>
+        <tr><td class="lh i1">Fixed selling/admin overheads</td><td></td><td class="neg">(15,000)</td></tr>
+        <tr class="tot hl"><td class="lh">PROFIT FOR THE PERIOD</td><td></td><td>41,000</td></tr>
+      </tbody>
+    </table>
+    <div class="notes" style="margin-top:12px;">
+      <p>Gross Profit is the key subtotal. Fixed production overheads are absorbed into inventory using the OAR.</p>
+      <p>Always adjust for Under (deduct from profit) or Over (add to profit) absorption before Gross Profit.</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="costing-recon">
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>£</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td class="lh">Profit as per Marginal Costing</td><td>40,000</td></tr>
+        <tr><td class="lh i1">Add: Fixed overheads absorbed in closing inventory</td><td>5,000</td></tr>
+        <tr><td class="lh i1 neg">Less: Fixed overheads absorbed in opening inventory</td><td class="neg">(4,000)</td></tr>
+        <tr class="tot hl"><td class="lh">Profit as per Absorption Costing</td><td>41,000</td></tr>
+      </tbody>
+    </table>
+    <div class="formula" style="margin-top:16px;">Shortcut: Difference in Profit = Change in Inventory (units) × Fixed Overhead Absorption Rate (OAR)</div>
+    <div class="examiner-box">
+      <h4>⚠ Examiner rule</h4>
+      <p>If closing inventory > opening inventory, Absorption profit will be HIGHER than Marginal profit.</p>
+      <p>If opening inventory > closing inventory, Absorption profit will be LOWER than Marginal profit.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-variances">
+  <div class="page-header">
+    <h1>Standard Costing &<br><em>Variances</em></h1>
+    <p>The Operating Statement reconciling budgeted to actual profit. <span class="paper-badge p2">Paper 2</span></p>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" onclick="showSub(this,'variances','operating')">Operating Statement</button>
+    <button class="sub-tab" onclick="showSub(this,'variances','formulas')">Variance Formulas</button>
+  </div>
+
+  <div class="sub-panel active" id="variances-operating">
+    <div style="font-family:var(--mono);font-size:11px;text-align:center;color:var(--text2);margin-bottom:1.5rem;">
+      <div style="font-size:14px;color:var(--text);font-weight:600;font-family:var(--serif);">Standard Costing</div>
+      <div>OPERATING STATEMENT</div>
+    </div>
+    <table class="at">
+      <thead><tr><th class="lh"></th><th>Favourable £</th><th>Adverse £</th><th>Total £</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td class="lh">Budgeted Profit</td><td></td><td></td><td>120,000</td></tr>
+        <tr><td class="lh i1">Sales Volume Variance</td><td>4,000</td><td></td><td>4,000</td></tr>
+        <tr class="tot hl"><td class="lh">Standard Profit on Actual Sales</td><td></td><td></td><td>124,000</td></tr>
+        <tr><td class="lh i1">Sales Price Variance</td><td></td><td class="neg">(2,500)</td><td class="neg">(2,500)</td></tr>
+        <tr><td class="lh" colspan="4" style="padding-top:8px;font-weight:600;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border);">Cost Variances</td></tr>
+        <tr><td class="lh i1">Materials Price</td><td>1,200</td><td></td><td></td></tr>
+        <tr><td class="lh i1">Materials Usage</td><td></td><td class="neg">800</td><td></td></tr>
+        <tr><td class="lh i1">Labour Rate</td><td></td><td class="neg">1,500</td><td></td></tr>
+        <tr><td class="lh i1">Labour Efficiency</td><td>3,000</td><td></td><td></td></tr>
+        <tr><td class="lh i1">Fixed Overhead Expenditure</td><td></td><td class="neg">500</td><td></td></tr>
+        <tr><td class="lh i1">Fixed Overhead Volume</td><td>2,000</td><td></td><td></td></tr>
+        <tr class="sub"><td class="lh">Total Cost Variances</td><td>6,200</td><td class="neg">2,800</td><td>3,400</td></tr>
+        <tr class="sp"><td colspan="4"></td></tr>
+        <tr class="tot hl"><td class="lh">Actual Profit</td><td></td><td></td><td>124,900</td></tr>
+      </tbody>
+    </table>
+    <div class="examiner-box" style="margin-top:1.5rem;">
+      <h4>⚠ Layout traps</h4>
+      <p><strong>Sales Volume Variance</strong> is applied BEFORE you arrive at standard profit on actual sales. This is a very common place to drop formatting marks.</p>
+      <p><strong>Sales Price Variance</strong> is applied AFTER standard profit on actual sales.</p>
+      <p><strong>Always clearly label</strong> your final line as "Actual Profit".</p>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="variances-formulas">
+    <div class="var-block">
+      <h4>Sales Variances</h4>
+      <div class="var-formula">Volume = (Actual Vol - Budgeted Vol) × Standard Profit per unit</div>
+      <div class="var-formula">Price = (Actual Price - Standard Price) × Actual Volume sold</div>
+    </div>
+    <div class="var-block">
+      <h4>Material Variances</h4>
+      <div class="var-formula">Total = Standard Cost of Actual Production - Actual Cost</div>
+      <div class="var-formula">Price = (Standard Price - Actual Price) × Actual Quantity purchased</div>
+      <div class="var-formula">Usage = (Standard Qty for Actual Prod - Actual Qty used) × Standard Price</div>
+    </div>
+    <div class="var-block">
+      <h4>Labour Variances</h4>
+      <div class="var-formula">Total = Standard Cost of Actual Production - Actual Cost</div>
+      <div class="var-formula">Rate = (Standard Rate - Actual Rate) × Actual Hours worked</div>
+      <div class="var-formula">Efficiency = (Standard Hrs for Actual Prod - Actual Hrs) × Standard Rate</div>
+    </div>
+    <div class="var-block">
+      <h4>Fixed Overhead Variances</h4>
+      <div class="var-formula">Total = Absorbed Overhead - Actual Overhead</div>
+      <div class="var-formula">Expenditure = Budgeted Overhead - Actual Overhead</div>
+      <div class="var-formula">Volume = (Actual Production - Budgeted Production) × Standard Fixed OAR</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-investment">
+  <div class="page-header">
+    <h1>Investment<br><em>Appraisal</em></h1>
+    <p>Payback, ARR, and NPV. <span class="paper-badge p2">Paper 2</span></p>
+  </div>
+  <div class="sec"><h2>Net Present Value (NPV)</h2></div>
+  <div class="notes">
+    <p>NPV discounts future cash flows to present value using the cost of capital.</p>
+    <p>Positive NPV = Accept the project; Negative NPV = Reject the project.</p>
+    <p>Remember: Use CASH FLOWS, not accounting profit. Add back depreciation if you are given profit figures.</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+  function showPanel(id) {
+    // Hide all panels
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    // Remove active class from main nav
+    document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active'));
+    
+    // Show selected panel
+    document.getElementById('panel-' + id).classList.add('active');
+    
+    // Find the clicked button and make it active
+    event.currentTarget.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showSub(btn, panel, sub) {
+    const p = document.getElementById('panel-' + panel);
+    
+    // Hide all sub-panels in this panel
+    p.querySelectorAll('.sub-panel').forEach(sp => sp.classList.remove('active'));
+    // Remove active class from sub-tabs in this panel
+    p.querySelectorAll('.sub-tab').forEach(st => st.classList.remove('active'));
+    
+    // Show selected sub-panel
+    document.getElementById(panel + '-' + sub).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
